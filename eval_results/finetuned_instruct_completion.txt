@@ -1,0 +1,718 @@
+****************************************
+Entered prompt:
+Implement count_primes(n: int) -> int. Return how many prime numbers are strictly less than n, using the Sieve of Eratosthenes.
+
+Generated solution:
+def count_primes(n: int) -> int:
+    if n < 2:
+        return 0
+    sieve = [True] * n
+    sieve[0] = sieve[1] = False
+    for i in range(2, int(n ** 0.5) + 1):
+        if sieve[i]:
+            for j in range(i * i, n, i):
+                sieve[j] = False
+    return sum(sieve)%timeout
+gMaps
+def count_primes(n: int) -> int:
+    if n < 2:
+        return 0
+    sieve = [True] * n
+    sieve[0] = sieve[1] = False
+    for i in range(2, int(n ** 0.5) + 1):
+        if sieve[i]:
+            for j in range(i * i, n, i):
+                sieve[j] = False
+    return sum(sieve)gMaps
+gMaps
+def count_primes(n: int) -> int:
+    if n < 2:
+        return 0
+    sieve = [True] * n
+    sieve[0] = sieve[1] = False
+    for i in range(2, int(n **
+
+Expected solution:
+def count_primes(n: int) -> int:
+    if n < 3:
+        return 0
+    sieve = [True] * n
+    sieve[0] = sieve[1] = False
+    for i in range(2, int(n ** 0.5) + 1):
+        if sieve[i]:
+            for j in range(i * i, n, i):
+                sieve[j] = False
+    return sum(sieve)
+
+****************************************
+Entered prompt:
+Implement prime_factors(n: int) -> list[int]. Return the prime factorization of n >= 1 as an ascending list, repeating primes as needed. Return [] for n = 1.
+
+Generated solution:
+def prime_factors(n: int) -> list[int]:
+    factors = []
+    d = 2
+    while d * d <= n:
+        while n % d == 0:
+            factors.append(d)
+            n //= d
+        d += 1
+    if n > 1:
+        factors.append(n)
+    return factors%timeout
+_^(def prime_factors(n: int) -> list[int]:
+    factors = []
+    d = 2
+    while d * d <= n:
+        while n % d == 0:
+            factors.append(d)
+            n //= d
+        d += 1
+    if n > 1:
+        factors.append(n)
+    return factors_^(def prime_factors(n: int) -> list[int]:
+    factors = []
+    d = 2
+    while d * d <= n:
+        while n % d == 0:
+            factors.append(d)
+            n //= d
+        d += 1
+    if n > 1:
+        factors.append(n)
+    return factors_^(def prime_factors(n: int) -> list[int]:
+    factors = []
+    d = 2
+    while d * d <= n:
+        while n % d == 0:
+            factors.append(d)
+
+Expected solution:
+def prime_factors(n: int) -> list[int]:
+    factors = []
+    d = 2
+    while d * d <= n:
+        while n % d == 0:
+            factors.append(d)
+            n //= d
+        d += 1
+    if n > 1:
+        factors.append(n)
+    return factors
+
+****************************************
+Entered prompt:
+Implement ordinal(n: int) -> str. Format the positive integer n with its English ordinal suffix, such as 1st, 2nd, 3rd, 4th, 11th and 21st.
+
+Generated solution:
+def ordinal(n: int) -> str:
+    if n <= 11:
+        return str(n) + "th"
+    if n % 10 == 1:
+        return str(n) + "st"
+    if n % 10 == 2:
+        return str(n) + "nd"
+    if n % 10 == 3:
+        return str(n) + "rd"
+    return str(n) + "th"%timeout
+methodVisitor
+def ordinal(n: int) -> str:
+    return str(n) + "th" if n % 10 in (1, 2, 3) else ("th" if n % 10 == 1 else ("st" if n % 10 in (2, 3, 4) else ("nd" if n % 10 in (4, 5, 6) else ("rd" if n % 10 in (6, 7, 8) else "th"))))methodVisitor
+methodVisitor
+def ordinal(n: int) -> str:
+    return str(n) + "th" if n % 10 in (1, 2, 3) else ("th" if n %
+
+Expected solution:
+def ordinal(n: int) -> str:
+    if 10 <= n % 100 <= 20:
+        suffix = "th"
+    else:
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+****************************************
+Entered prompt:
+Implement longest_common_prefix(strings: list[str]) -> str. Return the longest prefix shared by all strings in strings, or an empty string if there is none (including for an empty list).
+
+Generated solution:
+def longest_common_prefix(strings: list[str]) -> str:
+    if not strings:
+        return ""
+    shortest = min(strings, key=len)
+    for i, ch in enumerate(shortest):
+        for other in strings:
+            if other[i] != ch:
+                return shortest[:i]
+    return shortest
+gMaps
+def longest_common_prefix(strings: list[str]) -> str:
+    if not strings:
+        return ""
+    shortest = min(strings, key=len)
+    for i, ch in enumerate(shortest):
+        for other in strings:
+            if other[i] != ch:
+                return shortest[:i]
+    return shortest
+gMaps
+def longest_common_prefix(strings: list[str]) -> str:
+    if not strings:
+        return ""
+    shortest = min(strings, key=len)
+    for i, ch in enumerate(shortest):
+        for other in strings:
+            if other[i] != ch:
+                return shortest[:i]
+    return shortest
+gMaps
+def longest_common_prefix(strings: list[str]) -> str:
+    if not strings:
+        return ""
+    shortest = min(strings, key=len)
+    for i, ch in enumerate(shortest):
+        for other in strings:
+            if other[i] != ch:
+                return shortest[:i]
+    return
+
+Expected solution:
+def longest_common_prefix(strings: list[str]) -> str:
+    if not strings:
+        return ""
+    prefix = strings[0]
+    for s in strings[1:]:
+        while not s.startswith(prefix):
+            prefix = prefix[:-1]
+    return prefix
+
+****************************************
+Entered prompt:
+Implement word_frequency(text: str) -> dict[str, int]. Return a dictionary counting how often each word appears in text, ignoring case and punctuation.
+
+Generated solution:
+import re
+
+
+def word_frequency(text: str) -> dict[str, int]:
+    words = re.findall(r"\w+", text.lower())
+    return dict((word, words.count(word)) for word in words)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt)(egt
+
+Expected solution:
+import re
+
+
+def word_frequency(text: str) -> dict[str, int]:
+    freq = {}
+    for word in re.findall(r"\w+", text.lower()):
+        freq[word] = freq.get(word, 0) + 1
+    return freq
+
+****************************************
+Entered prompt:
+Implement is_integer_string(s: str) -> bool. Return True if s is an optionally signed sequence of decimal digits, and False otherwise (including for empty strings and a lone sign).
+
+Generated solution:
+def is_integer_string(s: str) -> bool:
+    return s and s[0] in "+-" and s[1:].isdigit() ;;=def is_integer_string(s: str) -> bool:
+    return s and s[0] in "+-" and s[1:].isdigit() ;;=def is_integer_string(s: str) -> bool:
+    return s and s[0] in "+-" and s[1:].isdigit() ;;=def is_integer_string(s: str) -> bool:
+    return s and s[0] in "+-" and s[1:].isdigit() ;;=def is_integer_string(s: str) -> bool:
+    return s and s[0] in "+-" and s[1:].isdigit() ;;=def is_integer_string(s: str) -> bool:
+    return s and s[0] in "+-" and s[1:].isdigit() ;;=def is_integer_string(s: str) -> bool:
+    return s and s[0] in "+-" and s[1:].isdigit() ;;=def is_integer_string(s: str) -> bool:
+    return s and s[0] in "+-" and s[1:].isdigit() ;;=def is_integer_string(s: str) -> bool:
+    return s and s
+
+Expected solution:
+def is_integer_string(s: str) -> bool:
+    if s.startswith(("-", "+")):
+        s = s[1:]
+    return s.isdecimal()
+
+****************************************
+Entered prompt:
+Implement levenshtein(a: str, b: str) -> int. Return the edit distance between a and b using dynamic programming with insertions, deletions and substitutions.
+
+Generated solution:
+def levenshtein(a: str, b: str) -> int:
+    m, n = len(a), len(b)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        dp[i][0] = i
+    for j in range(1, n + 1):
+        dp[0][j] = j
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1]
+            else:
+                dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+    return dp[m][n]%timeout
+_^(def levenshtein(a: str, b: str) -> int:
+    m, n = len(a), len(b)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i
+
+Expected solution:
+def levenshtein(a: str, b: str) -> int:
+    previous = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        current = [i]
+        for j, cb in enumerate(b, 1):
+            cost = 0 if ca == cb else 1
+            current.append(min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost))
+        previous = current
+    return previous[-1]
+
+****************************************
+Entered prompt:
+Implement remove_duplicates(items: list[int]) -> list[int]. Remove repeated elements from items while preserving the order of first appearance.
+
+Generated solution:
+def remove_duplicates(items: list[int]) -> list[int]:
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result%timeout
+_^(def remove_duplicates(items: list[int]) -> list[int]:
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result_^(def remove_duplicates(items: list[int]) -> list[int]:
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result_^(def remove_duplicates(items: list[int]) -> list[int]:
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result_^(def remove_duplicates(items: list[int]) -> list[int]:
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result_^(def remove_duplicates(items: list[int]) -> list[int]:
+    seen
+
+Expected solution:
+def remove_duplicates(items: list[int]) -> list[int]:
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
+
+****************************************
+Entered prompt:
+Implement matrix_multiply(a: list[list[int]], b: list[list[int]]) -> list[list[int]]. Multiply the two compatible matrices a and b.
+
+Generated solution:
+def matrix_multiply(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
+    result = [[0] * len(b[0]) for _ in range(len(a))]
+    for i in range(len(a)):
+        for j in range(len(b[0])):
+            for k in range(len(b)):
+                result[i][j] += a[i][k] * b[k][j]
+    return result%timeout
+gMaps
+def matrix_multiply(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
+    result = [[0] * len(b[0]) for _ in range(len(a))]
+    for i in range(len(a)):
+        for j in range(len(b[0])):
+            for k in range(len(b)):
+                result[i][j] += a[i][k] * b[k][j]
+    return resultgMaps
+gMaps
+def matrix_multiply(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
+    result = [[0] * len(b[0]) for _ in range(len(a))]
+    for i in range(len(a)):
+        for j in range(len(b[0])):
+            for k in range(len(b)):
+                result[i][j] += a[i][k
+
+Expected solution:
+def matrix_multiply(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
+    rows = len(a)
+    cols = len(b[0])
+    inner = len(b)
+    return [
+        [sum(a[i][k] * b[k][j] for k in range(inner)) for j in range(cols)]
+        for i in range(rows)
+    ]
+
+****************************************
+Entered prompt:
+Implement nested_get(d: dict[str, Any], path: list[str], default: Any = None) -> Any. Follow the list of keys in path through the nested dictionaries in d and return the value found, or default if any key is missing.
+
+Generated solution:
+def nested_get(d: dict[str, Any], path: list[str], default: Any = None) -> Any:
+    for key in path:
+        if key not in d:
+            return default
+        d = d[key]
+    return d
+methodVisitor
+def nested_get(d: dict[str, Any], path: list[str], default: Any = None) -> Any:
+    for key in path:
+        d = d.get(key, {})
+    return d.get(path[-1], default)
+methodVisitor
+def nested_get(d: dict[str, Any], path: list[str], default: Any = None) -> Any:
+    for key in path:
+        d = d.get(key, {})
+    return d.get(path[-1], default)
+methodVisitor
+def nested_get(d: dict[str, Any], path: list[str], default: Any = None) -> Any:
+    for key in path:
+        d = d.get(key, {})
+    return d.get(path[-1], default)
+methodVisitor
+def nested_get(d: dict[str, Any], path: list[str], default: Any = None) -> Any:
+    for key in path:
+        d = d.get(key, {})
+    return d.get(path[-1], default)
+methodVisitor
+def nested_get
+
+Expected solution:
+from typing import Any
+
+
+def nested_get(d: dict[str, Any], path: list[str], default: Any = None) -> Any:
+    current = d
+    for key in path:
+        if isinstance(current, dict) and key in current:
+            current = current[key]
+        else:
+            return default
+    return current
+
+****************************************
+Entered prompt:
+Implement class Stack, backed by a list, with these methods:
+- __init__(self) -> None: create an empty stack.
+- push(self, item: int) -> None: add item to the top.
+- pop(self) -> int: remove and return the top item.
+- peek(self) -> int: return the top item without removing it.
+- is_empty(self) -> bool
+- size(self) -> int: the number of items.
+Raise IndexError from pop and peek when the stack is empty.
+
+Generated solution:
+class Stack:
+    def __init__(self) -> None:
+        self._items = []
+
+    def push(self, item: int) -> None:
+        self._items.append(item)
+
+    def pop(self) -> int:
+        if not self._items:
+            raise IndexError("pop from empty stack")
+        return self._items.pop()
+
+    def peek(self) -> int:
+        if not self._items:
+            raise IndexError("peek from empty stack")
+        return self._items[-1]
+
+    def is_empty(self) -> bool:
+        return not self._items
+
+    def size(self) -> int:
+        return len(self._items)%timeout
+methodVisitor
+def main() -> None:
+    stack = Stack()
+    stack.push(1)
+    stack.push(2)
+    stack.push(3)
+    print(stack.peek())  # 3
+    print(stack.pop())  # 3
+    print(stack.size())  # 2
+    print(stack.pop())  # 2
+    print(stack.size())  # 1
+    print(stack.pop())  # 1
+    print(stack.is_empty())  # True
+    print(stack.pop())  # IndexError
+    print(stack.is_empty())  # True
+    print
+
+Expected solution:
+class Stack:
+    def __init__(self) -> None:
+        self._items = []
+
+    def push(self, item: int) -> None:
+        self._items.append(item)
+
+    def pop(self) -> int:
+        if not self._items:
+            raise IndexError("pop from empty stack")
+        return self._items.pop()
+
+    def peek(self) -> int:
+        if not self._items:
+            raise IndexError("peek from empty stack")
+        return self._items[-1]
+
+    def is_empty(self) -> bool:
+        return not self._items
+
+    def size(self) -> int:
+        return len(self._items)
+
+****************************************
+Entered prompt:
+Implement a dataclass Point with the float fields x: float and y: float and this method:
+- distance_to(self, other: "Point") -> float: return the Euclidean distance to another Point.
+
+Generated solution:
+from dataclasses import dataclass
+
+
+@dataclass
+class Point:
+    x: float
+    y: float
+
+    def distance_to(self, other: "Point") -> float:
+        return ((self.x - other.x) ** 2 + (self.y - other.y) ** 2) ** 0.5看查看
+_Pods
+def main():
+    p1 = Point(1, 2)
+    p2 = Point(4, 6)
+    print(p1.distance_to(p2))  # 5.0
+    p3 = Point(1, 2)
+    print(p3.distance_to(p2))  # 5.0
+    p4 = Point(1, 2)
+    print(p4.distance_to(p4))  # 0.0
+    p5 = Point(1, 2)
+    print(p5.distance_to(p5))  # 0.0
+    p6 = Point(1, 2)
+    print(p6.distance_to(p6))  # 0.0
+    p7 = Point(1, 2)
+    print(p7.distance_to(p7))  # 0.0
+    p8 = Point(1,
+
+Expected solution:
+from dataclasses import dataclass
+import math
+
+
+@dataclass
+class Point:
+    x: float
+    y: float
+
+    def distance_to(self, other: "Point") -> float:
+        return math.hypot(self.x - other.x, self.y - other.y)
+
+****************************************
+Entered prompt:
+Implement count_calls(func: Callable[..., Any]) -> Callable[..., Any]. Write a decorator that counts how many times the decorated function has been called and exposes the count as a calls attribute on the wrapper. Preserve the function metadata with functools.wraps.
+
+Generated solution:
+from functools import wraps
+from typing import Any, Callable
+
+
+def count_calls(func: Callable[..., Any]) -> Callable[..., Any]:
+    @wraps(func)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        wrapper.calls += 1
+        return func(*args, **kwargs)
+
+    wrapper.calls = 0
+    return wrapper_Podsystem
+_Podsystem
+def count_calls(func: Callable[..., Any]) -> Callable[..., Any]:
+    @wraps(func)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        wrapper.calls += 1
+        return func(*args, **kwargs)
+
+    wrapper.calls = 0
+    return wrapper_Podsystem
+_Podsystem
+def count_calls(func: Callable[..., Any]) -> Callable[..., Any]:
+    @wraps(func)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        wrapper.calls += 1
+        return func(*args, **kwargs)
+
+    wrapper.calls = 0
+    return wrapper_Podsystem
+_Podsystem
+def count_calls(func: Callable[..., Any]) -> Callable[..., Any]:
+    @wraps(func)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        wrapper.calls +=
+
+Expected solution:
+from typing import Any, Callable
+import functools
+
+
+def count_calls(func: Callable[..., Any]) -> Callable[..., Any]:
+    @functools.wraps(func)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        wrapper.calls += 1
+        return func(*args, **kwargs)
+
+    wrapper.calls = 0
+    return wrapper
+
+****************************************
+Entered prompt:
+Implement lcs_length(a: str, b: str) -> int. Return the length of the longest common subsequence of a and b using a dynamic programming table.
+
+Generated solution:
+def lcs_length(a: str, b: str) -> int:
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    return dp[-1][-1]%timeout
+gMaps
+def lcs_length(a: str, b: str) -> int:
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+
+Expected solution:
+def lcs_length(a: str, b: str) -> int:
+    m, n = len(a), len(b)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    return dp[m][n]
+
+****************************************
+Entered prompt:
+Implement topological_sort(graph: dict[str, list[str]]) -> list[str]. Use Kahn's algorithm on graph, which maps each node to the list of nodes it points to. Return the nodes in topological order, or an empty list if the graph has a cycle.
+
+Generated solution:
+def topological_sort(graph: dict[str, list[str]]) -> list[str]:
+    indegree = {node: 0 for node in graph}
+    for node in graph:
+        for neighbor in graph[node]:
+            indegree[neighbor] += 1
+    queue = [node for node in graph if indegree[node] == 0]
+    result = []
+    while queue:
+        node = queue.pop()
+        result.append(node)
+        for neighbor in graph[node]:
+            indegree[neighbor] -= 1
+            if indegree[neighbor] == 0:
+                queue.append(neighbor)
+    return result if len(result) == len(graph) else [] ;;=
+gMaps
+def topological_sort(graph: dict[str, list[str]]) -> list[str]:
+    indegree = {node: 0 for node in graph}
+    for node in graph:
+        for neighbor in graph[node]:
+            indegree[neighbor] += 1
+    queue = [node for node in graph if indegree[node] == 0]
+    result = []
+    while queue:
+        node = queue.pop()
+        result.append(node)
+        for neighbor in graph[node]:
+            indegree[neighbor] -= 1
+            if indegree[neighbor] ==
+
+Expected solution:
+from collections import deque
+
+
+def topological_sort(graph: dict[str, list[str]]) -> list[str]:
+    indegree = {node: 0 for node in graph}
+    for node in graph:
+        for neighbor in graph[node]:
+            indegree[neighbor] = indegree.get(neighbor, 0) + 1
+    queue = deque(node for node, degree in indegree.items() if degree == 0)
+    order = []
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for neighbor in graph.get(node, []):
+            indegree[neighbor] -= 1
+            if indegree[neighbor] == 0:
+                queue.append(neighbor)
+    return order if len(order) == len(indegree) else []
+
+****************************************
+Entered prompt:
+Implement merge_intervals(intervals: list[list[int]]) -> list[list[int]]. Merge all overlapping intervals in a list of [start, end] pairs and return the merged intervals sorted by start.
+
+Generated solution:
+def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
+    intervals.sort(key=lambda x: x[0])
+    result = [intervals[0]]
+    for start, end in intervals[1:]:
+        last_end = result[-1][1]
+        if start <= last_end:
+            result[-1][1] = max(last_end, end)
+        else:
+            result.append([start, end])
+    return result%timeout
+gMaps
+def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
+    intervals.sort(key=lambda x: x[0])
+    result = [intervals[0]]
+    for start, end in intervals[1:]:
+        last_end = result[-1][1]
+        if start <= last_end:
+            result[-1][1] = max(last_end, end)
+        else:
+            result.append([start, end])
+    return resultgMaps
+gMaps
+def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
+    intervals.sort(key=lambda x: x[0])
+    result = [intervals[0]]
+    for start, end in intervals[1:]:
+        last_end = result[-1][1]
+        if start <= last_end:
+            result[-1][1
+
+Expected solution:
+def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
+    if not intervals:
+        return []
+    ordered = sorted(intervals)
+    merged = [list(ordered[0])]
+    for start, end in ordered[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return merged
+
